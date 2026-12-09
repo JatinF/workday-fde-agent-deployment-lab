@@ -2,20 +2,7 @@
 
 The lab loads one Agent app package, checks it, and runs a scripted invocation. It does not call a model, and it does not call Workday.
 
-```mermaid
-flowchart TD
-  agentFile[AgentFile] --> preflightStage[Preflight]
-  skillFile[SkillFile] --> preflightStage
-  securityFile[SecurityGroups] --> preflightStage
-  preflightStage --> asorPayload[AsorPayload]
-  asorPayload --> gatewayStage[AgentGateway]
-  gatewayStage --> mcpClient[McpClient]
-  gatewayStage --> actionClient[ActionClient]
-  actionClient --> actionRun[CustomAgentAction]
-  mcpClient --> traceStore[TraceStore]
-  actionRun --> traceStore
-  traceStore --> rcaStage[RootCause]
-```
+![Workday custom agent: agent, skill and security files into preflight, the ASOR payload and Agent Gateway checks, then the Custom Agent Actions and MCP clients, orchestration, trace store and root-cause suite.](diagrams/sketch-architecture.svg)
 
 ## Clients
 
